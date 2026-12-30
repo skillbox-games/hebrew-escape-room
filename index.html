@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>חדר הבריחה הגדול – המשימה להצלת השפה העברית</title>
+<meta name="description" content="חדר בריחה דיגיטלי ליום השפה העברית: 6 שלבים, חידות, טיימר, ניקוד וקוד כיתה.">
+<style>
+:root{--blue:#071a3a;--blue2:#0d2f66;--gold:#f2c14e;--gold2:#c9931f;--sky:#7fd4ff;--white:#fff;--red:#ff5a6e;--green:#35d99a}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 20% 10%,#16407f,transparent 40%),radial-gradient(circle at 85% 90%,#3a2a05,transparent 35%),linear-gradient(160deg,var(--blue),#04102a);color:var(--white);min-height:100vh}
+.wrap{max-width:920px;margin:auto;padding:18px}
+.card{background:rgba(13,47,102,.72);border:2px solid rgba(242,193,78,.55);border-radius:24px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+h1{font-size:clamp(2rem,6vw,3.6rem);margin:.2em 0;color:var(--gold);text-align:center;text-shadow:0 4px 24px rgba(242,193,78,.35)}
+h2{color:var(--sky)} .center{text-align:center}.muted{color:#cfe8ff}
+.lock{font-size:74px;text-align:center;animation:swing 2.2s ease-in-out infinite;display:block}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) scale(1.06)}}
+input{width:100%;padding:14px;border-radius:14px;border:2px solid var(--sky);font-size:1.15rem;text-align:center;margin:8px 0;background:#fff;color:#071a3a}
+button{cursor:pointer;border:0;border-radius:16px;padding:14px 22px;font-size:1.1rem;font-weight:800;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#241a00;box-shadow:0 8px 0 #7a5a08;transition:.15s}
+button:active{transform:translateY(5px);box-shadow:0 3px 0 #7a5a08}
+button.secondary{background:linear-gradient(180deg,#bdeaff,#62b9e8);box-shadow:0 8px 0 #2b6f96;color:#04263d}
+button:disabled{opacity:.55;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.opt{width:100%;margin:8px 0;background:#fff;color:#0d2f66;box-shadow:0 6px 0 #9db8d8;text-align:right}
+.opt.correct{background:var(--green);color:#003322}.opt.wrong{background:var(--red);color:#fff}
+.topbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:700}
+.progress{height:16px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:12px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--sky),var(--gold));transition:width .5s}
+.q{font-size:clamp(1.25rem,3.5vw,1.8rem);font-weight:800;line-height:1.5}
+.feedback{padding:14px;border-radius:14px;margin:14px 0;font-weight:700;display:none}
+.feedback.ok{display:block;background:rgba(53,217,154,.2);border:1px solid var(--green)}
+.feedback.bad{display:block;background:rgba(255,90,110,.18);border:1px solid var(--red)}
+.digit{font-size:4rem;color:var(--gold);font-weight:900;text-align:center}
+#qr{width:220px;height:220px;background:#fff;padding:10px;border-radius:16px}
+.keypad{display:grid;grid-template-columns:repeat(3,84px);gap:10px;justify-content:center}
+.keypad button{font-size:1.5rem;padding:16px}
+.codebox{font-size:2.2rem;letter-spacing:.35em;text-align:center;font-weight:900;color:var(--gold);min-height:1.4em}
+.cert{background:linear-gradient(180deg,#fff8df,#ffe9a8);color:#5a3d00;border:8px double var(--gold2);border-radius:20px;padding:30px;text-align:center}
+.hidden{display:none!important}.small{font-size:.92rem}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:560px){.card{padding:18px}.keypad{grid-template-columns:repeat(3,72px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<span class="pill">🗝️ חדר הבריחה הגדול</span>
+<span class="pill" id="timerPill">⏱️ 25:00</span>
+<span class="pill" id="scorePill">⭐ 0</span>
+<button class="secondary" id="musicBtn" type="button">🎵 מוזיקה: כבויה</button>
+</div>
+
+<section class="card" id="home">
+<span class="lock" id="lockIcon">🔒</span>
+<h1>המשימה להצלת השפה העברית</h1>
+<p class="center muted" style="font-size:1.2rem">השפה העברית נמצאת בסכנה. רק מי ששולט בעברית יצליח לפתור את התעלומה!</p>
+<p class="center">6 שלבים • 72 משימות • 25 דקות • בכל שלב תקבלו ספרה לקוד הגמר 🔐</p>
+<label>שם / שם קבוצה<input id="teamName" placeholder="לדוגמה: בלשי העברית"></label>
+<label>קוד חדר (חובה, 6 ספרות)<input id="roomCode" inputmode="numeric" maxlength="6" placeholder="______"></label>
+<p class="center small muted" id="roomMsg">אין קוד? המורה לוחץ „צור כיתה” ומקבל קוד + QR למקרן.</p>
+<div class="grid">
+<button id="createClass" type="button">👩‍🏫 צור כיתה</button>
+<button id="startBtn" type="button">🚀 מתחילים במשימה</button>
+</div>
+<div id="classBox" class="hidden center" style="margin-top:20px">
+<h2>הכיתה נוצרה! 🎉</h2>
+<p>קוד החדר:</p><div class="codebox" id="classCode"></div>
+<img id="qr" alt="QR להצטרפות לכיתה">
+<p class="small muted">סרקו את ה־QR — המשחק ייפתח עם קוד החדר כבר מוזן.</p>
+<p class="small" id="joinLink" dir="ltr"></p>
+</div>
+<p class="small muted center" id="lyric">🎶 „בן־יהודה חלם חלום, להחיות שפה ביום…”</p>
+</section>
+
+<section class="card hidden" id="game">
+<div class="progress"><div id="bar" style="width:0%"></div></div>
+<p class="muted" id="stageInfo"></p>
+<h2 id="stageTitle"></h2>
+<p class="q" id="question"></p>
+<div id="options"></div>
+<div class="feedback" id="feedback"></div>
+<button id="nextBtn" class="hidden" type="button">הבא ➡️</button>
+</section>
+
+<section class="card hidden center" id="stageDone">
+<span class="lock">🔓</span><h1 style="font-size:2.2rem">השלב נפתח!</h1>
+<p>ספרת הקוד שקיבלתם:</p><div class="digit" id="digitOut"></div>
+<p class="muted" id="digitsSoFar"></p>
+<button id="continueBtn" type="button">לשלב הבא ➡️</button>
+</section>
+
+<section class="card hidden center" id="finalLock">
+<span class="lock">🚪</span><h1 style="font-size:2.2rem">מנעול הגמר</h1>
+<p>הזינו את קוד 6 הספרות שאספתם בכל השלבים:</p>
+<div class="codebox" id="codeDisplay">______</div>
+<div class="keypad" id="keypad"></div>
+<p class="feedback" id="finalFeedback"></p>
+</section>
+
+<section class="card hidden" id="win">
+<div class="cert" id="cert">
+<div style="font-size:64px">🏆</div>
+<h1 style="color:#8a6200">הצלתם את השפה העברית!</h1>
+<p style="font-size:1.3rem">תעודת הצטיינות מוענקת ל־<b id="certName"></b></p>
+<p id="certStats"></p>
+<p>🇮🇱 יום השפה העברית • חדר הבריחה הגדול</p>
+</div>
+<div class="grid" style="margin-top:16px">
+<button id="downloadCert" type="button">⬇️ הורדת התעודה כתמונה</button>
+<button class="secondary" id="againBtn" type="button">🔄 משחק חדש</button>
+</div>
+</section>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+"use strict";
+// q=שאלה, o=אפשרויות, a=אינדקס תשובה נכונה, e=הסבר
+const STAGES=[
+{title:"שלב 1 – שם המספר 🔢",digit:"8",qs:[
+["___ ספרים על השולחן.",["שלוש","שלושה","שלישי","שלושת"],1,"ספר הוא זכר, לכן: שלושה ספרים."],
+["___ מחברות בתיק.",["שלושה","שלישית","שלוש","שלושת"],2,"מחברת היא נקבה, לכן: שלוש מחברות."],
+["בכיתה לומדות ___ תלמידות.",["עשרים ואחד","עשרים ואחת","עשרים אחת","אחת עשרים"],1,"21 בנקבה: עשרים ואחת."],
+["בכיתה לומדים ___ תלמידים.",["עשרים ואחת","עשרים אחד","עשרים ואחד","אחד עשרים"],2,"21 בזכר: עשרים ואחד."],
+["היום הוא היום ה___ בשבוע.",["שלוש","שלושה","שלישית","שלישי"],3,"יום הוא זכר, מספר סודר: השלישי."],
+["זו הכיתה ה___ בבית הספר.",["שלישי","שלישית","שלושה","שלוש"],1,"כיתה היא נקבה: השלישית."],
+["___ ילדות משחקות בחצר.",["שני","שתי","שניים","שנייה"],1,"לפני שם עצם בנקבה: שתי ילדות."],
+["___ ילדים משחקים בחצר.",["שתי","שתיים","שני","שנייה"],2,"לפני שם עצם בזכר: שני ילדים."],
+["___ בנות הגיעו למסיבה.",["אחד־עשר","אחת־עשרה","אחת־עשר","עשר ואחת"],1,"11 בנקבה: אחת־עשרה."],
+["___ בנים הגיעו למסיבה.",["אחת־עשרה","אחד־עשרה","אחד־עשר","עשר ואחד"],2,"11 בזכר: אחד־עשר."],
+["בבית הספר לומדים ___ תלמידים.",["מאתיים","מאתים","שתי מאות","מאה שתיים"],0,"200 = מאתיים."],
+["קניתי ___ שקלים של ממתקים.",["עשר","עשרה","עשרת","עשירי"],1,"שקל הוא זכר: עשרה שקלים."]]},
+{title:"שלב 2 – חלקי הדיבור 🧩",digit:"2",qs:[
+["במשפט „הילד רץ מהר” – מהו חלק הדיבור של „רץ”? ",["שם עצם","פועל","שם תואר","מילת יחס"],1,"רץ היא פעולה – פועל."],
+["בצירוף „ספר מעניין” – מהו „מעניין”? ",["שם תואר","פועל","מילת קישור","שם מספר"],0,"מעניין מתאר את הספר – שם תואר."],
+["במשפט „הספר על השולחן” – מהו „על”? ",["מילת יחס","פועל","שם עצם","תואר הפועל"],0,"על היא מילת יחס."],
+["במשפט „רציתי לבוא, אבל הייתי חולה” – מהו „אבל”? ",["מילת יחס","מילת קישור","שם תואר","כינוי גוף"],1,"אבל מחבר בין חלקי משפט – מילת קישור."],
+["במשפט „היא רצה מהר” – מהו „מהר”? ",["שם עצם","שם תואר","תואר הפועל","מילת יחס"],2,"מהר מתאר איך רצה – תואר הפועל."],
+["מהו חלק הדיבור של „שמחה”? ",["פועל","שם עצם","מילת קישור","תואר הפועל"],1,"שמחה היא שם עצם מופשט."],
+["מהו חלק הדיבור של „היא”? ",["כינוי גוף","שם תואר","פועל","מילת יחס"],0,"היא היא כינוי גוף."],
+["מהו חלק הדיבור של „אוי!”? ",["פועל","שם עצם","מילת קריאה","מילת קישור"],2,"אוי היא מילת קריאה."],
+["מהו חלק הדיבור של „שלושה”? ",["שם מספר","שם תואר","פועל","מילת יחס"],0,"שלושה הוא שם מספר."],
+["במשפט „אני לא בא” – מהו „לא”? ",["מילת שלילה","מילת יחס","שם עצם","פועל"],0,"לא היא מילת שלילה."],
+["במשפט „הוא עייף מאוד” – מהו „מאוד”? ",["שם תואר","תואר הפועל","מילת קישור","כינוי גוף"],1,"מאוד מחזק את התואר – תואר הפועל."],
+["במשפט „נשארתי בבית בגלל הגשם” – מהו „בגלל”? ",["פועל","שם עצם","מילת יחס","שם תואר"],2,"בגלל היא מילת יחס."]]},
+{title:"שלב 3 – בנייני הפועל 🏗️",digit:"5",qs:[
+["מהו הבניין של „כתב”? ",["פעל","נפעל","הפעיל","פיעל"],0,"כתב – בניין פעל."],
+["מהו הבניין של „נכתב”? ",["פעל","נפעל","הופעל","התפעל"],1,"נכתב – בניין נפעל."],
+["מהו הבניין של „הכתיב”? ",["הופעל","פיעל","הפעיל","נפעל"],2,"הכתיב – בניין הפעיל."],
+["מהו הבניין של „הוכתב”? ",["הפעיל","הופעל","פועל","פעל"],1,"הוכתב – בניין הופעל."],
+["מהו הבניין של „סיפר”? ",["פעל","פיעל","התפעל","נפעל"],1,"סיפר – בניין פיעל."],
+["מהו הבניין של „סופר” (הסיפור סופר אתמול)? ",["פיעל","פועל","הופעל","פעל"],1,"סופר – בניין פועל."],
+["מהו הבניין של „התלבש”? ",["הפעיל","נפעל","התפעל","פיעל"],2,"התלבש – בניין התפעל."],
+["מהו הבניין של „שמר”? ",["פעל","נפעל","פיעל","הופעל"],0,"שמר – בניין פעל."],
+["מהו הבניין של „נשמר”? ",["התפעל","נפעל","הפעיל","פועל"],1,"נשמר – בניין נפעל."],
+["מהו הבניין של „הגדיל”? ",["הופעל","הפעיל","פיעל","פעל"],1,"הגדיל – בניין הפעיל."],
+["מהו הבניין של „בישל”? ",["פיעל","פועל","התפעל","נפעל"],0,"בישל – בניין פיעל."],
+["מהו הבניין של „התרגש”? ",["הפעיל","התפעל","נפעל","פיעל"],1,"התרגש – בניין התפעל."]]},
+{title:"שלב 4 – אתגר השורשים 🌳",digit:"9",qs:[
+["מהו השורש של „כתיבה”? ",["כ־ת־ב","כ־ת־י","ת־י־ב","כ־ב־ת"],0,"כתיבה מהשורש כ־ת־ב."],
+["מהו השורש של „לימוד”? ",["ל־י־מ","ל־מ־ד","מ־ו־ד","ל־ד־מ"],1,"לימוד מהשורש ל־מ־ד."],
+["מהו השורש של „שמירה”? ",["ש־מ־י","מ־י־ר","ש־מ־ר","ש־ר־מ"],2,"שמירה מהשורש ש־מ־ר."],
+["מהו השורש של „דיבור”? ",["ד־י־ב","ד־ב־ר","ב־ו־ר","ד־ר־ב"],1,"דיבור מהשורש ד־ב־ר."],
+["מהו השורש של „אכילה”? ",["א־כ־ל","כ־י־ל","א־י־ל","א־ל־כ"],0,"אכילה מהשורש א־כ־ל."],
+["מהו השורש של „פתיחה”? ",["פ־ת־י","ת־י־ח","פ־ת־ח","פ־ח־ת"],2,"פתיחה מהשורש פ־ת־ח."],
+["מהו השורש של „סגירה”? ",["ס־ג־ר","ס־י־ר","ג־י־ר","ס־ר־ג"],0,"סגירה מהשורש ס־ג־ר."],
+["מהו השורש של „חשיבה”? ",["ח־ש־י","ח־ש־ב","ש־י־ב","ח־ב־ש"],1,"חשיבה מהשורש ח־ש־ב."],
+["מהו השורש של „זכירה”? ",["ז־כ־י","כ־י־ר","ז־כ־ר","ז־ר־כ"],2,"זכירה מהשורש ז־כ־ר."],
+["איזו מילה חריגה? ספר, סיפור, מספר, שולחן",["ספר","סיפור","מספר","שולחן"],3,"שולחן לא שייך למשפחת ס־פ־ר."],
+["איזו מילה שייכת למשפחת ב־נ־ה? ",["בניין","בננה","בוקר","בגד"],0,"בניין מהשורש ב־נ־ה."],
+["מהו השורש של „ריצה”? ",["ר־י־צ","ר־ו־ץ","ר־צ־ה","י־צ־ה"],1,"ריצה מהשורש ר־ו־ץ."]]},
+{title:"שלב 5 – בלשי העברית 🕵️",digit:"3",qs:[
+["איזה משפט תקין? ",["שלוש ילדים באו.","שלושה ילדים באו.","שלישי ילדים באו.","שלושת ילד באו."],1,"ילד זכר: שלושה ילדים."],
+["איזה צירוף תקין? ",["הילדה היפה","הילדה היפים","הילדה יפהים","הילדות היפה"],0,"התאמה בנקבה יחיד: הילדה היפה."],
+["איזה משפט תקין? ",["הם כתב אתמול.","הם כתבו אתמול.","הם כותב אתמול.","הם כתבה אתמול."],1,"הם – רבים: כתבו."],
+["איזה משפט תקין? ",["שני בנות באו.","שתי בנות באו.","שתיים בנות באו.","שנייה בנות באו."],1,"בנות נקבה: שתי בנות."],
+["איזה צירוף תקין? ",["הספרים החדש","הספרים החדשים","הספרים החדשות","הספר החדשים"],1,"רבים זכר: הספרים החדשים."],
+["איזה משפט תקין? ",["היא קרא ספר.","היא קראה ספר.","היא קראו ספר.","היא קורא ספר אתמול."],1,"היא בעבר: קראה."],
+["איזה משפט תקין? ",["עשרים ואחד תלמידות.","עשרים ואחת תלמידות.","עשרים אחת תלמידות.","אחת עשרים תלמידות."],1,"21 בנקבה: עשרים ואחת."],
+["איזה צירוף תקין? ",["הילד הגבוהה","הילד הגבוה","הילד גבוהים","הילדים הגבוה"],1,"זכר יחיד: הילד הגבוה."],
+["איזה משפט תקין? ",["אנחנו לומד עברית.","אנחנו לומדים עברית.","אנחנו לומדת עברית.","אנחנו למד עברית עכשיו."],1,"אנחנו – רבים: לומדים."],
+["איזה משפט תקין? ",["המורה אמר לתלמידים.","המורה אמרה לתלמידים.","המורה אמרו לתלמידים.","המורה אומר לתלמידים אתמול."],1,"מורה נקבה בעבר: אמרה."],
+["איזה משפט תקין? ",["אין לי זמן.","אין לי זמנים אתמול מחר.","לא יש לי זמן.","אין אותי זמן."],0,"הניסוח התקין: אין לי זמן."],
+["איזה משפט תקין? ",["אני הולך לבית ספר (ילדה).","אני הולכת לבית הספר (ילדה).","אני הולכים לבית הספר (ילדה).","אני הלכה לבית הספר עכשיו (ילדה)."],1,"ילדה בהווה: הולכת."]]},
+{title:"שלב 6 – חידת הגמר 👑",digit:"7",qs:[
+["מי החיה את השפה העברית? ",["אליעזר בן־יהודה","חיים נחמן ביאליק","דוד בן־גוריון","הרצל"],0,"אליעזר בן־יהודה – מחיה השפה העברית."],
+["___ תלמידות ו___ תלמידים בכיתה.",["עשרים ואחת, עשרים ואחד","עשרים ואחד, עשרים ואחת","עשרים אחת, עשרים אחד","אחת, אחד"],0,"נקבה: עשרים ואחת; זכר: עשרים ואחד."],
+["מהו הבניין של „התכתב”? ",["הפעיל","התפעל","נפעל","פיעל"],1,"התכתב – התפעל."],
+["מהו השורש של „מילון”? ",["מ־ל־ל","מ־י־ל","ל־ו־ן","מ־ל־ן"],0,"מילון מהשורש מ־ל־ל."],
+["במשפט „בן־יהודה כתב מילון ענק” – מהו „ענק”? ",["פועל","שם תואר","מילת יחס","שם מספר"],1,"ענק מתאר את המילון – שם תואר."],
+["איזה משפט תקין? ",["שלוש ספרים","שלושה ספרים","שלישית ספרים","שלושת ספר"],1,"ספר זכר: שלושה ספרים."],
+["מהו הבניין של „הודפס”? ",["הפעיל","הופעל","פועל","נפעל"],1,"הודפס – הופעל."],
+["מהו השורש של „דיבור”? ",["ד־ב־ר","ד־י־ב","ב־ו־ר","ד־ר־ב"],0,"דיבור מהשורש ד־ב־ר."],
+["מהו חלק הדיבור של „אבל”? ",["מילת יחס","מילת קישור","פועל","שם עצם"],1,"אבל – מילת קישור."],
+["___ בנות ו___ בנים שרים בעברית.",["אחת־עשרה, אחד־עשר","אחד־עשר, אחת־עשרה","אחת־עשר, אחד־עשרה","עשר ואחת, עשר ואחד"],0,"11 בנקבה אחת־עשרה, בזכר אחד־עשר."],
+["מהו הבניין של „לימד”? ",["פעל","פיעל","הפעיל","התפעל"],1,"לימד – פיעל."],
+["איזו מילה חריגה? מילה, מילון, מילולי, כיסא",["מילה","מילון","מילולי","כיסא"],3,"כיסא לא ממשפחת מ־ל־ל."]]}
+];
+const $=id=>document.getElementById(id);
+let stage=0,qi=0,score=0,correct=0,answered=false,qStart=0,secondsLeft=25*60,timer=null,digits=[],team="",room="",startedAt=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+STAGES.forEach(s=>shuffle(s.qs));
+function show(id){["home","game","stageDone","finalLock","win"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function confetti(){const c=$("confetti");c.innerHTML="";const colors=["#f2c14e","#7fd4ff","#35d99a","#ff5a6e","#fff"];for(let i=0;i<90;i++){const el=document.createElement("i");el.style.left=Math.random()*100+"%";el.style.background=colors[i%colors.length];el.style.animationDelay=(Math.random()*.7)+"s";c.appendChild(el)}setTimeout(()=>c.innerHTML="",3600)}
+// --- מוזיקת רקע מקורית ב-WebAudio: 4 מנגינות בנושא בן־יהודה ---
+const TUNES=[
+{name:"בן־יהודה חלם חלום",notes:[392,440,494,523,494,440,392,330,392,440,392]},
+{name:"מילה חדשה נולדה",notes:[523,587,659,587,523,440,494,523]},
+{name:"עברית שפה חיה",notes:[330,392,440,523,659,523,440,392]},
+{name:"המילון הגדול",notes:[262,330,392,523,392,330,294,262]}];
+const LYRICS=["🎶 „בן־יהודה חלם חלום, להחיות שפה ביום…”","🎶 „מילה חדשה נולדה, עברית שוב מדוברת…”","🎶 „מהמילון אל הרחוב, השפה חיה וטוב…”","🎶 „ילדים שרים בעברית, חלום שהתגשם באמת…”"];
+let audioCtx=null,musicOn=false,musicTimer=null,tuneIdx=0;
+function playTune(){if(!musicOn)return;const tune=TUNES[tuneIdx%TUNES.length];$("lyric").textContent=LYRICS[tuneIdx%LYRICS.length]+" ("+tune.name+")";tuneIdx++;
+ tune.notes.forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.12,audioCtx.currentTime+i*.42);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+i*.42+.4);o.connect(g).connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.42);o.stop(audioCtx.currentTime+i*.42+.42)});
+ musicTimer=setTimeout(playTune,tune.notes.length*420+900)}
+$("musicBtn").onclick=()=>{musicOn=!musicOn;$("musicBtn").textContent=musicOn?"🎵 מוזיקה: דולקת":"🎵 מוזיקה: כבויה";
+ if(musicOn){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();playTune()}else clearTimeout(musicTimer)};
+// --- כיתה ו-QR ---
+function joinUrl(code){return location.origin+location.pathname+"?room="+code}
+$("createClass").onclick=()=>{const code=String(Math.floor(100000+Math.random()*900000));
+ $("roomCode").value=code;$("classCode").textContent=code;$("classBox").classList.remove("hidden");
+ const url=joinUrl(code);$("joinLink").textContent=url;
+ $("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data="+encodeURIComponent(url);
+ $("roomMsg").textContent="הקוד מוזן למטה — התלמידים סורקים את ה־QR או מקלידים את הקוד.";confetti()};
+const roomParam=new URLSearchParams(location.search).get("room");
+if(roomParam&&/^\d{6}$/.test(roomParam)){$("roomCode").value=roomParam;$("roomMsg").textContent="✅ הצטרפתם לכיתה "+roomParam+" — הזינו שם ולחצו „מתחילים במשימה”."}
+// --- משחק ---
+$("startBtn").onclick=()=>{team=$("teamName").value.trim();room=$("roomCode").value.trim();
+ if(!team){alert("הזינו שם או שם קבוצה 🙂");return}
+ if(!/^\d{6}$/.test(room)){alert("קוד חדר חובה! הזינו קוד בן 6 ספרות, או לחצו „צור כיתה”.");$("roomCode").focus();return}
+ stage=0;qi=0;score=0;correct=0;digits=[];secondsLeft=25*60;startedAt=Date.now();
+ clearInterval(timer);timer=setInterval(()=>{secondsLeft--;if(secondsLeft<=0){secondsLeft=0;clearInterval(timer);alert("⏰ הזמן נגמר! אבל אפשר להמשיך לשחק עד הסוף.")}$("timerPill").textContent="⏱️ "+fmt(secondsLeft)},1000);
+ $("lockIcon").textContent="🔓";show("game");renderQ()};
+function totalQs(){return STAGES.reduce((n,s)=>n+s.qs.length,0)}
+function doneQs(){return STAGES.slice(0,stage).reduce((n,s)=>n+s.qs.length,0)+qi}
+function renderQ(){answered=false;qStart=Date.now();const s=STAGES[stage],q=s.qs[qi];
+ $("stageTitle").textContent=s.title;
+ $("stageInfo").textContent="קבוצה: "+team+" • חדר "+room+" • שלב "+(stage+1)+" מתוך 6 • שאלה "+(qi+1)+" מתוך "+s.qs.length+" • נותרו "+(6-stage)+" שלבים";
+ $("bar").style.width=(doneQs()/totalQs()*100)+"%";
+ $("question").textContent=q[0];$("feedback").className="feedback";$("feedback").textContent="";$("nextBtn").classList.add("hidden");
+ const box=$("options");box.innerHTML="";
+ shuffle(q[1].map((t,i)=>({t,ok:i===q[2]}))).forEach(opt=>{const b=document.createElement("button");b.type="button";b.className="opt";b.textContent=opt.t;
+  b.onclick=()=>answer(b,opt.ok,q);box.appendChild(b)});
+ localStorage.setItem("hebrewEscape",JSON.stringify({team,room,stage,qi,score,correct,digits}))}
+function answer(btn,ok,q){if(answered)return;answered=true;
+ [...$("options").children].forEach(b=>{b.disabled=true;if(b.textContent===q[1][q[2]])b.classList.add("correct")});
+ if(!ok)btn.classList.add("wrong");
+ const speedBonus=Math.max(0,50-Math.floor((Date.now()-qStart)/1000)*2);
+ if(ok){correct++;score+=100+speedBonus}
+ $("scorePill").textContent="⭐ "+score;
+ const fb=$("feedback");fb.className="feedback "+(ok?"ok":"bad");
+ fb.textContent=(ok?"✅ נכון! +"+(100+speedBonus)+" נקודות. ":"❌ לא בדיוק. ")+q[3];
+ $("nextBtn").classList.remove("hidden");$("nextBtn").textContent=(qi+1<STAGES[stage].qs.length)?"השאלה הבאה ➡️":"סיום השלב 🔓"}
+$("nextBtn").onclick=()=>{qi++;
+ if(qi<STAGES[stage].qs.length){renderQ();return}
+ digits.push(STAGES[stage].digit);confetti();
+ $("digitOut").textContent=STAGES[stage].digit;
+ $("digitsSoFar").textContent="הספרות שאספתם עד עכשיו: "+digits.join(" • ");
+ $("continueBtn").textContent=stage+1<STAGES.length?"לשלב הבא ➡️":"למנעול הגמר 🚪";
+ show("stageDone")};
+$("continueBtn").onclick=()=>{stage++;qi=0;
+ if(stage<STAGES.length){show("game");renderQ()}else showFinal()};
+// --- מנעול גמר ---
+let entered="";
+function showFinal(){entered="";updateCode();show("finalLock")}
+function updateCode(){$("codeDisplay").textContent=(entered+"______").slice(0,6)}
+const kp=$("keypad");
+[1,2,3,4,5,6,7,8,9,"⌫",0,"✔️"].forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;
+ b.onclick=()=>{if(k==="⌫")entered=entered.slice(0,-1);
+  else if(k==="✔️")checkCode();
+  else if(entered.length<6)entered+=k;
+  updateCode()};kp.appendChild(b)});
+function checkCode(){const fb=$("finalFeedback");
+ if(entered===STAGES.map(s=>s.digit).join("")){clearInterval(timer);confetti();win()}
+ else{fb.className="feedback bad";fb.textContent="❌ הקוד לא נכון. בדקו את הספרות שאספתם בכל שלב ונסו שוב.";entered="";updateCode()}}
+function win(){const used=Math.floor((Date.now()-startedAt)/1000);
+ $("certName").textContent=team+" (חדר "+room+")";
+ $("certStats").innerHTML="ניקוד סופי: <b>"+score+"</b> ⭐ • תשובות נכונות: <b>"+correct+" מתוך "+totalQs()+"</b> • זמן: <b>"+fmt(used)+"</b>";
+ show("win");localStorage.removeItem("hebrewEscape")}
+$("againBtn").onclick=()=>location.href=location.pathname;
+$("downloadCert").onclick=()=>{const c=document.createElement("canvas");c.width=1200;c.height=800;const x=c.getContext("2d");
+ x.fillStyle="#fff8df";x.fillRect(0,0,1200,800);x.strokeStyle="#c9931f";x.lineWidth=14;x.strokeRect(30,30,1140,740);
+ x.fillStyle="#5a3d00";x.textAlign="center";x.font="bold 72px Arial";x.fillText("🏆 הצלתם את השפה העברית!",600,190);
+ x.font="44px Arial";x.fillText("תעודת הצטיינות מוענקת ל־"+team,600,300);
+ x.font="38px Arial";x.fillText("ניקוד: "+score+" • תשובות נכונות: "+correct+"/"+totalQs(),600,400);
+ x.fillText("יום השפה העברית • חדר הבריחה הגדול 🇮🇱",600,520);
+ const a=document.createElement("a");a.download="hebrew-escape-certificate.png";a.href=c.toDataURL("image/png");a.click()};
+</script>
+</body>
+</html>
